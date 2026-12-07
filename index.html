@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Uygulama adı kesinleşince: script.js içindeki SITE_CONFIG.appName değerini değiştir.
+       SEO için aşağıdaki title / og:title / og:site_name alanlarını da güncelle. -->
+  <title> Neler Oluyor Hayatta – Şehrindeki etkinlikleri keşfet</title>
+  <meta name="description" content="İlgi alanlarına uygun konserleri, festivalleri, sergileri ve daha fazlasını tek bir yerde keşfet. Şehrinde neler olduğunu kaçırma." />
+  <meta name="theme-color" content="#F5F6FA" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Neler Oluyor Hayatta" />
+  <meta property="og:title" content="Neler Oluyor Hayatta – Şehrindeki etkinlikleri keşfet" />
+  <meta property="og:description" content="İlgi alanlarına uygun konserleri, festivalleri, sergileri ve daha fazlasını tek bir yerde keşfet." />
+  <!-- Yayına alırken: <meta property="og:image" content="https://alanadi.com/og-image.png" /> ve canonical ekle -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Neler Oluyor Hayatta – Şehrindeki etkinlikleri keşfet" />
+  <meta name="twitter:description" content="İlgi alanlarına uygun konserleri, festivalleri, etkinlikleri ve daha fazlasını tek bir yerde keşfet." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232A3BF0'/%3E%3Crect x='11' y='8' width='12' height='17' rx='3' fill='white'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SVG SEMBOLLERİ — afiş görselleri, logo ve ikonlar
+       (Tüm görsel dil tek yerde; sayfa görsel dosya yüklemez)
+  ============================================================ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Logo -->
+      <symbol id="logo" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="9" fill="#2A3BF0"/>
+        <rect x="9" y="7" width="12" height="17" rx="3" fill="#fff" opacity=".45" transform="rotate(-12 15 15)"/>
+        <rect x="11" y="8" width="12" height="17" rx="3" fill="#fff"/>
+        <circle cx="17" cy="14.5" r="2.6" fill="#2A3BF0"/>
+      </symbol>
+
+      <!-- Afişler (240x300) -->
+      <symbol id="p-jazz" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#2A3BF0"/>
+        <circle cx="120" cy="120" r="74" fill="#F5F6FA"/>
+        <path d="M46 120a74 74 0 0 0 148 0z" fill="#0B0F24"/>
+        <rect y="236" width="240" height="64" fill="#0B0F24"/>
+      </symbol>
+      <symbol id="p-sergi" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#E6E8FF"/>
+        <path d="M36 252V132a54 54 0 0 1 108 0v120z" fill="#2A3BF0"/>
+        <path d="M60 252V136a30 30 0 0 1 60 0v116z" fill="#E6E8FF"/>
+        <circle cx="184" cy="84" r="30" fill="#0B0F24"/>
+        <rect x="156" y="150" width="56" height="102" rx="6" fill="#0B0F24"/>
+        <rect y="252" width="240" height="48" fill="#0B0F24"/>
+      </symbol>
+      <symbol id="p-tiyatro" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#0B0F24"/>
+        <circle cx="92" cy="128" r="58" fill="#2A3BF0"/>
+        <circle cx="154" cy="164" r="58" fill="#F5F6FA"/>
+        <circle cx="74" cy="114" r="6" fill="#0B0F24"/><circle cx="110" cy="114" r="6" fill="#0B0F24"/>
+        <path d="M70 138q22 24 44 0" fill="none" stroke="#0B0F24" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="136" cy="150" r="6" fill="#0B0F24"/><circle cx="172" cy="150" r="6" fill="#0B0F24"/>
+        <path d="M132 188q22-22 44 0" fill="none" stroke="#0B0F24" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="p-festival" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#8E98FF"/>
+        <circle cx="120" cy="130" r="68" fill="none" stroke="#0B0F24" stroke-width="14" stroke-dasharray="3 13" stroke-linecap="round"/>
+        <circle cx="120" cy="130" r="46" fill="#F5F6FA"/>
+        <circle cx="120" cy="130" r="22" fill="#2A3BF0"/>
+        <path d="M0 244l24-20 24 20 24-20 24 20 24-20 24 20 24-20 24 20 24-20 24 20V300H0z" fill="#0B0F24"/>
+      </symbol>
+      <symbol id="p-spor" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#0B0F24"/>
+        <path d="M-20 300L140 0h50L30 300z" fill="#2A3BF0"/>
+        <path d="M60 300L220 0h50L110 300z" fill="#2A3BF0" opacity=".55"/>
+        <circle cx="150" cy="170" r="46" fill="#F5F6FA"/>
+        <path d="M118 140q32 30 0 60M182 140q-32 30 0 60" fill="none" stroke="#0B0F24" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="p-atolye" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#F5F6FA"/>
+        <rect x="28" y="40" width="80" height="80" fill="#2A3BF0"/>
+        <circle cx="170" cy="80" r="40" fill="#0B0F24"/>
+        <path d="M28 220l40-80 40 80z" fill="#8E98FF"/>
+        <path d="M132 220a40 40 0 0 1 80 0z" fill="#2A3BF0"/>
+        <rect y="252" width="240" height="48" fill="#0B0F24"/>
+      </symbol>
+      <symbol id="p-sinema" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="#1E2DD0"/>
+        <circle cx="120" cy="130" r="74" fill="#F5F6FA"/>
+        <circle cx="160" cy="130" r="13" fill="#1E2DD0"/>
+        <circle cx="132.4" cy="168" r="13" fill="#1E2DD0"/>
+        <circle cx="87.6" cy="153.5" r="13" fill="#1E2DD0"/>
+        <circle cx="87.6" cy="106.5" r="13" fill="#1E2DD0"/>
+        <circle cx="132.4" cy="92" r="13" fill="#1E2DD0"/>
+        <circle cx="120" cy="130" r="12" fill="#1E2DD0"/>
+        <rect y="244" width="240" height="56" fill="#0B0F24"/>
+      </symbol>
+      <symbol id="p-diger" viewBox="0 0 240 300">
+        <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="5" fill="#2A3BF0"/></pattern>
+        <rect width="240" height="300" fill="#E6E8FF"/>
+        <rect width="240" height="300" fill="url(#dots)"/>
+        <circle cx="120" cy="150" r="56" fill="#0B0F24"/>
+        <path d="M120 122v56M92 150h56" stroke="#F5F6FA" stroke-width="10" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- İkonlar (24x24, çizgi) -->
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="14" rx="2.5"/><path d="M8 3.5h9a3 3 0 0 1 3 3V16"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5V10a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5V14a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="Neler Oluyor Hayatta ana sayfa">
+       
+        <span class="logo__text" data-app-name>Neler Oluyor Hayatta</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Ana menü">
+        <a href="#how-it-works" class="nav__link">Neler Oluyor</a>
+        <a href="#features" class="nav__link">Özellikler</a>
+        <a href="#faq" class="nav__link">Sıkça Sorulan Sorular</a>
+        <a href="#download" class="btn btn--small btn--primary nav__cta">İndir</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+
+        <div class="hero__copy">
+          <p class="pill" data-reveal><span class="pill__dot" aria-hidden="true"></span>Yakında geliyor</p>
+          <h1 class="hero__title" data-reveal data-delay="1">Şehrinde seni bekleyen etkinlikleri keşfet.</h1>
+          <p class="lead" data-reveal data-delay="2">
+            İlgi alanlarına uygun konserleri, festivalleri, sergileri ve daha fazlasını tek bir yerde keşfet. Şehrinde neler olduğunu kaçırma.
+          </p>
+          <div class="hero__actions" data-reveal data-delay="3">
+            <a href="#screens" class="btn btn--primary">Etkinlikleri Keşfet</a>
+            <a href="#how-it-works" class="btn btn--ghost">Nasıl Çalışır?</a>
+          </div>
+          <p class="hero__note" data-reveal data-delay="4">
+            Kartları sağa kaydırarak beğen, sola kaydırarak geç. Kaydırma, etkinliklere göz atmanın hızlı yolu.
+          </p>
+        </div>
+
+        <div class="hero__visual" data-reveal data-delay="2">
+          <div class="hero__board" aria-hidden="true"></div>
+
+          <p class="sr-only">Uygulama ekranı örneği: şehirdeki etkinlik kartları, tarih, saat, konum ve ücret bilgisiyle birlikte kaydırılarak gezilir.</p>
+
+          <div class="phone phone--hero" aria-hidden="true">
+            <div class="phone__screen phone__screen--image">
+              <img class="kesfet" src="kesfet.png" alt="Neler Oluyor Hayatta uygulamasında İstanbul'daki etkinlikleri gösteren Keşfet ekranı" />
+              <span class="sr-only">İstanbul'daki etkinlikleri kategoriye göre keşfetme ve beğendiklerini kaydetme ekranı.</span>
+            </div>
+            <!-- Eski HTML tabanlı telefon ekranı yerine uygulamanın gerçek görseli kullanılıyor. -->
+            <template data-legacy-phone-screen>
+              <div class="ah">
+                <div>
+                  <div class="ah__title">Keşfet</div>
+                  <div class="ah__city"><svg class="i"><use href="#i-pin"/></svg>İstanbul</div>
+                </div>
+                <div class="saved"><svg class="i i--fill"><use href="#i-heart"/></svg><span data-saved>0</span></div>
+              </div>
+
+              <div class="chiprow">
+                <span class="chip is-on">Tümü</span><span class="chip">Konser</span><span class="chip">Sergi</span><span class="chip">Tiyatro</span>
+              </div>
+
+              <div class="stack" data-stack>
+                <!-- 1 -->
+                <article class="card">
+                  <div class="card__art">
+                    <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-jazz" width="240" height="300"/></svg>
+                    <span class="card__tag">Konser</span>
+                    <span class="stamp stamp--like">Kaydet</span><span class="stamp stamp--nope">Geç</span>
+                  </div>
+                  <div class="card__body">
+                    <h3 class="card__title">Imagine Dragons</h3>
+                    <p class="card__row"><svg class="i"><use href="#i-calendar"/></svg>24 Mayıs<svg class="i i--gap"><use href="#i-clock"/></svg>21:00</p>
+                    <p class="card__row"><svg class="i"><use href="#i-pin"/></svg>Volkswagen Arena</p>
+                    <p class="card__row card__row--price"><svg class="i"><use href="#i-ticket"/></svg>₺2.500+</p>
+                  </div>
+                </article>
+                <!-- 2 -->
+                <article class="card">
+                  <div class="card__art">
+                    <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-sergi" width="240" height="300"/></svg>
+                    <span class="card__tag">Sergi</span>
+                    <span class="stamp stamp--like">Kaydet</span><span class="stamp stamp--nope">Geç</span>
+                  </div>
+                  <div class="card__body">
+                    <h3 class="card__title">Çağdaş Seramik Sergisi</h3>
+                    <p class="card__row"><svg class="i"><use href="#i-calendar"/></svg>Paz, 13 Ara<svg class="i i--gap"><use href="#i-clock"/></svg>10:00–18:00</p>
+                    <p class="card__row"><svg class="i"><use href="#i-pin"/></svg>Kent Sanat Galerisi</p>
+                    <p class="card__row card__row--price"><svg class="i"><use href="#i-ticket"/></svg>Ücretsiz</p>
+                  </div>
+                </article>
+                <!-- 3 -->
+                <article class="card">
+                  <div class="card__art">
+                    <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-tiyatro" width="240" height="300"/></svg>
+                    <span class="card__tag">Tiyatro</span>
+                    <span class="stamp stamp--like">Kaydet</span><span class="stamp stamp--nope">Geç</span>
+                  </div>
+                  <div class="card__body">
+                    <h3 class="card__title">Son Perde</h3>
+                    <p class="card__row"><svg class="i"><use href="#i-calendar"/></svg>Cum, 18 Ara<svg class="i i--gap"><use href="#i-clock"/></svg>20:00</p>
+                    <p class="card__row"><svg class="i"><use href="#i-pin"/></svg>Şehir Tiyatrosu</p>
+                    <p class="card__row card__row--price"><svg class="i"><use href="#i-ticket"/></svg>₺200 – ₺400</p>
+                  </div>
+                </article>
+                <!-- 4 -->
+                <article class="card">
+                  <div class="card__art">
+                    <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-festival" width="240" height="300"/></svg>
+                    <span class="card__tag">Festival</span>
+                    <span class="stamp stamp--like">Kaydet</span><span class="stamp stamp--nope">Geç</span>
+                  </div>
+                  <div class="card__body">
+                    <h3 class="card__title">Kış Müzik Festivali</h3>
+                    <p class="card__row"><svg class="i"><use href="#i-calendar"/></svg>Cmt, 19 Ara<svg class="i i--gap"><use href="#i-clock"/></svg>14:00</p>
+                    <p class="card__row"><svg class="i"><use href="#i-pin"/></svg>Sahil Parkı</p>
+                    <p class="card__row card__row--price"><svg class="i"><use href="#i-ticket"/></svg>₺450</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="actions">
+                <span class="act act--nope" data-act="nope"><svg class="i"><use href="#i-x"/></svg></span>
+                <span class="act act--like" data-act="like"><svg class="i i--fill"><use href="#i-heart"/></svg></span>
+              </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="toast" data-toast aria-hidden="true">
+            <svg class="i i--fill"><use href="#i-heart"/></svg>
+            Beğendiklerine eklendi
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         UYGULAMA EKRANLARI
+    ============================================================ -->
+    <section class="screens" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" data-reveal>Kaydır, incele, kaydet.</h2>
+          <p class="section-sub" data-reveal>
+            Üç ekran, tek akış: etkinlikleri keşfet, detaylarına bak, beğendiklerini listende topla.
+          </p>
+        </div>
+
+        <div class="screens__row">
+
+          <!-- Ekran 1: Keşfet -->
+          <figure class="shot" data-reveal>
+            <div class="phone phone--sm" role="img" aria-label="Keşfet ekranı: etkinlik kartı sağa kaydırılırken Kaydet işareti görünüyor.">
+              <div class="phone__screen">
+                <span class="phone__island"></span>
+                <div class="ah">
+                  <div>
+                    <div class="ah__title">Keşfet</div>
+                    <div class="ah__city"><svg class="i"><use href="#i-pin"/></svg>İstanbul</div>
+                  </div>
+                  <div class="saved"><svg class="i i--fill"><use href="#i-heart"/></svg><span>5</span></div>
+                </div>
+                <div class="chiprow">
+                  <span class="chip is-on">Konser</span><span class="chip">Tiyatro</span><span class="chip">Sergi</span><span class="chip">Spor</span>
+                </div>
+                <div class="stack stack--static">
+                  <article class="card" data-pos="2"><div class="card__art"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-atolye" width="240" height="300"/></svg></div><div class="card__body"></div></article>
+                  <article class="card" data-pos="1"><div class="card__art"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-spor" width="240" height="300"/></svg></div><div class="card__body"></div></article>
+                  <article class="card card--tilt" data-pos="0">
+                    <div class="card__art">
+                      <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-festival" width="240" height="300"/></svg>
+                      <span class="card__tag">Konser</span>
+                      <span class="stamp stamp--like" style="opacity:1">Kaydet</span>
+                    </div>
+                    <div class="card__body">
+                      <h3 class="card__title">Imagine Dragons</h3>
+                      <p class="card__row"><svg class="i"><use href="#i-calendar"/></svg>24 Mayıs<svg class="i i--gap"><use href="#i-clock"/></svg>21:00</p>
+                      <p class="card__row"><svg class="i"><use href="#i-pin"/></svg>Volkswagen Arena</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="actions">
+                  <span class="act act--nope"><svg class="i"><use href="#i-x"/></svg></span>
+                  <span class="act act--like"><svg class="i i--fill"><use href="#i-heart"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <figcaption><strong>Keşfet</strong><span>Kartları kaydırarak etkinliklere göz at.</span></figcaption>
+          </figure>
+
+          <!-- Ekran 2: Detay -->
+          <figure class="shot shot--center" data-reveal data-delay="1">
+            <div class="phone phone--lg" role="img" aria-label="Etkinlik detay ekranı: Imagine Dragons konseri, 24 Mayıs, 21:00, Volkswagen Arena, 2.500 TL ve üzeri fiyat.">
+              <div class="phone__screen">
+                <span class="phone__island"></span>
+                <div class="detail__art">
+                  <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-jazz" width="240" height="300"/></svg>
+                  <span class="roundbtn roundbtn--l"><svg class="i"><use href="#i-back"/></svg></span>
+                  <span class="roundbtn roundbtn--r is-on"><svg class="i i--fill"><use href="#i-heart"/></svg></span>
+                </div>
+                <div class="detail__body">
+                  <span class="card__tag card__tag--static">Konser</span>
+                  <h3 class="detail__title">Imagine Dragons</h3>
+                  <div class="facts">
+                    <div class="fact"><span class="fact__k"><svg class="i"><use href="#i-calendar"/></svg>Tarih</span><span class="fact__v">24 Mayıs</span></div>
+                    <div class="fact"><span class="fact__k"><svg class="i"><use href="#i-clock"/></svg>Saat</span><span class="fact__v">21:00</span></div>
+                    <div class="fact"><span class="fact__k"><svg class="i"><use href="#i-pin"/></svg>Konum</span><span class="fact__v">Volkswagen Arena</span></div>
+                    <div class="fact"><span class="fact__k"><svg class="i"><use href="#i-ticket"/></svg>Ücret</span><span class="fact__v">₺2.500+</span></div>
+                  </div>
+                  <span class="detail__cta"><svg class="i i--fill"><use href="#i-heart"/></svg>Beğendiklerime ekle</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><strong>Etkinlik detayı</strong><span>Tarih, saat, konum ve ücret bir arada.</span></figcaption>
+          </figure>
+
+          <!-- Ekran 3: Beğenilenler -->
+          <figure class="shot" data-reveal data-delay="2">
+            <div class="phone phone--sm" role="img" aria-label="Beğendiklerim ekranı: kaydedilen dört etkinliğin listesi.">
+              <div class="phone__screen">
+                <span class="phone__island"></span>
+                <div class="ah">
+                  <div>
+                    <div class="ah__title">Beğendiklerim</div>
+                    <div class="ah__city">4 etkinlik</div>
+                  </div>
+                </div>
+                <div class="list">
+                  <p class="list__group">Bu hafta</p>
+                  <div class="row"><span class="row__thumb"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-jazz" width="240" height="300"/></svg></span><span class="row__txt"><strong>Imagine Dragons</strong><small>24 Mayıs · 21:00</small></span><svg class="i i--fill row__heart"><use href="#i-heart"/></svg></div>
+                  <div class="row"><span class="row__thumb"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-sergi" width="240" height="300"/></svg></span><span class="row__txt"><strong>Çağdaş Seramik Sergisi</strong><small>13 Ara · 10:00</small></span><svg class="i i--fill row__heart"><use href="#i-heart"/></svg></div>
+                  <p class="list__group">Sonra</p>
+                  <div class="row"><span class="row__thumb"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-tiyatro" width="240" height="300"/></svg></span><span class="row__txt"><strong>Son Perde</strong><small>18 Ara · 20:00</small></span><svg class="i i--fill row__heart"><use href="#i-heart"/></svg></div>
+                  <div class="row"><span class="row__thumb"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-festival" width="240" height="300"/></svg></span><span class="row__txt"><strong>Kış Müzik Festivali</strong><small>19 Ara · 14:00</small></span><svg class="i i--fill row__heart"><use href="#i-heart"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <figcaption><strong>Beğendiklerim</strong><span>Kaydettiklerin tek listede, tarihe göre.</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="screens__note" data-reveal>Ekranlardaki etkinlikler, tarihler ve fiyatlar örnek amaçlıdır.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NASIL ÇALIŞIR
+    ============================================================ -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" data-reveal>Dört adımda keşfetmeye başla.</h2>
+          <p class="section-sub" data-reveal>Şehrini ve ilgi alanlarını seç, sonra kartları kaydırmaya başla.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">1</span>
+            <div class="mini" aria-hidden="true">
+              <div class="mini__search"><svg class="i"><use href="#i-search"/></svg>Şehrini ara</div>
+              <ul class="mini__list">
+                <li class="is-on"><span>İstanbul</span><svg class="i"><use href="#i-check"/></svg></li>
+                <li><span>Ankara</span></li>
+                <li><span>İzmir</span></li>
+              </ul>
+            </div>
+            <h3 class="step__title">Şehrini seç</h3>
+            <p class="step__desc">Yaşadığın şehri seç; etkinlikler ona göre listelensin.</p>
+          </li>
+
+          <li class="step" data-reveal data-delay="1">
+            <span class="step__num" aria-hidden="true">2</span>
+            <div class="mini" aria-hidden="true">
+              <div class="mini__chips">
+                <span class="chip is-on">Konser</span><span class="chip">Tiyatro</span><span class="chip is-on">Sergi</span>
+                <span class="chip">Spor</span><span class="chip is-on">Festival</span><span class="chip">Atölye</span><span class="chip">Sinema</span>
+              </div>
+            </div>
+            <h3 class="step__title">İlgi alanlarını belirle</h3>
+            <p class="step__desc">Seni en çok heyecanlandıran etkinlik türlerini işaretle.</p>
+          </li>
+
+          <li class="step" data-reveal data-delay="2">
+            <span class="step__num" aria-hidden="true">3</span>
+            <div class="mini mini--swipe" aria-hidden="true">
+              <div class="mini__card mini__card--back"></div>
+              <div class="mini__card">
+                <svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-festival" width="240" height="300"/></svg>
+              </div>
+              <div class="mini__hint"><span><svg class="i"><use href="#i-x"/></svg>Geç</span><span class="is-like">Kaydet<svg class="i i--fill"><use href="#i-heart"/></svg></span></div>
+            </div>
+            <h3 class="step__title">Sana uygun etkinlikleri keşfet</h3>
+            <p class="step__desc">Kartları sağa kaydırarak beğen, sola kaydırarak geç.</p>
+          </li>
+
+          <li class="step" data-reveal data-delay="3">
+            <span class="step__num" aria-hidden="true">4</span>
+            <div class="mini" aria-hidden="true">
+              <div class="mini__rows">
+                <div class="row"><span class="row__thumb"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-jazz" width="240" height="300"/></svg></span><span class="row__txt"><strong>Imagine Dragons</strong><small>24 Mayıs · 21:00</small></span><svg class="i i--fill row__heart"><use href="#i-heart"/></svg></div>
+                <div class="row"><span class="row__thumb"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-sergi" width="240" height="300"/></svg></span><span class="row__txt"><strong>Çağdaş Seramik Sergisi</strong><small>13 Ara · 10:00</small></span><svg class="i i--fill row__heart"><use href="#i-heart"/></svg></div>
+              </div>
+            </div>
+            <h3 class="step__title">Beğendiklerini kaydet</h3>
+            <p class="step__desc">Kaydettiklerin listende bekler; tarih, saat, konum ve ücrete istediğin zaman bak.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ÖZELLİKLER
+    ============================================================ -->
+    <section class="section section--tint" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" data-reveal>Etkinlik aramak artık dağınık değil.</h2>
+          <p class="section-sub" data-reveal>Şehrindeki etkinlikler, ilgi alanlarına göre tek bir akışta.</p>
+        </div>
+
+        <div class="bento">
+          <article class="feature feature--a" data-reveal>
+            <div class="feature__visual" aria-hidden="true">
+              <span class="rings"><span></span><span></span><span></span><svg class="i"><use href="#i-pin"/></svg></span>
+            </div>
+            <span class="feature__icon" aria-hidden="true"><svg class="i"><use href="#i-pin"/></svg></span>
+            <h3 class="feature__title">Şehrine özel etkinlikler</h3>
+            <p class="feature__desc">Seçtiğin şehirdeki etkinlikleri gör. Başka şehrin içeriği akışını doldurmaz.</p>
+          </article>
+
+          <article class="feature feature--b" data-reveal data-delay="1">
+            <div class="feature__visual feature__visual--chips" aria-hidden="true">
+              <span class="chip is-on">Konser</span><span class="chip">Tiyatro</span><span class="chip is-on">Sergi</span><span class="chip">Spor</span><span class="chip is-on">Atölye</span>
+            </div>
+            <span class="feature__icon" aria-hidden="true"><svg class="i"><use href="#i-sliders"/></svg></span>
+            <h3 class="feature__title">İlgi alanlarına göre keşif</h3>
+            <p class="feature__desc">Seçtiğin kategorilere uygun etkinlikler öne çıkar.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <span class="feature__icon" aria-hidden="true"><svg class="i"><use href="#i-cards"/></svg></span>
+            <h3 class="feature__title">Kolay etkinlik inceleme</h3>
+            <p class="feature__desc">Kartları kaydırarak etkinliklere hızlıca göz at.</p>
+          </article>
+
+          <article class="feature" data-reveal data-delay="1">
+            <span class="feature__icon" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span>
+            <h3 class="feature__title">Beğenilenleri kaydetme</h3>
+            <p class="feature__desc">İlgini çeken etkinlikleri listene ekle, sonra rahatça dön.</p>
+          </article>
+
+          <article class="feature" data-reveal data-delay="2">
+            <span class="feature__icon" aria-hidden="true"><svg class="i"><use href="#i-calendar"/></svg></span>
+            <h3 class="feature__title">Detaylara hızlı erişim</h3>
+            <p class="feature__desc">Tarih, saat, konum ve ücret bilgisi tek ekranda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KATEGORİLER
+    ============================================================ -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" data-reveal>Her ilgi alanına bir afiş.</h2>
+          <p class="section-sub" data-reveal>Konserden atölyeye, sinemadan spora: keşfedebileceğin etkinlik türleri.</p>
+        </div>
+
+        <ul class="wall" data-reveal>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-jazz" width="240" height="300"/></svg><span class="tile__name">Konser</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-festival" width="240" height="300"/></svg><span class="tile__name">Festival</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-tiyatro" width="240" height="300"/></svg><span class="tile__name">Tiyatro</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-sergi" width="240" height="300"/></svg><span class="tile__name">Sergi</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-spor" width="240" height="300"/></svg><span class="tile__name">Spor</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-atolye" width="240" height="300"/></svg><span class="tile__name">Atölye</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-sinema" width="240" height="300"/></svg><span class="tile__name">Sinema</span></li>
+          <li class="tile"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-diger" width="240" height="300"/></svg><span class="tile__name">Diğer etkinlikler</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SSS
+    ============================================================ -->
+    <section class="section section--tint" id="faq">
+      <div class="container faq">
+        <div class="faq__head">
+          <h2 class="h2" data-reveal>Sıkça sorulan sorular</h2>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details class="qa">
+            <summary>Bu uygulama nedir?</summary>
+            <p>Yaşadığın şehirdeki etkinlikleri ve ilgi alanlarına uygun aktiviteleri keşfetmeni sağlayan bir mobil uygulama. Konser, tiyatro, festival, sergi, spor ve benzeri etkinlikleri inceleyip beğendiklerini kaydedebilirsin.</p>
+          </details>
+          <details class="qa">
+            <summary>Etkinlik oluşturabilir miyim?</summary>
+            <p>Etkinlik düzenleyicileri, kurumsal çözümümüz üzerinden kendi etkinliklerini paylaşabilecek. Bu özellik kullanıma açıldığında ayrıntıları burada duyuracağız.</p>
+          </details>
+          <details class="qa">
+            <summary>Etkinlikler hakkında hangi bilgileri görebilirim?</summary>
+            <p>Etkinliklerin tarih, saat, konum ve varsa ücret bilgilerini tek ekranda görebilirsin.</p>
+          </details>
+          <details class="qa">
+            <summary>Uygulama ne zaman yayımlanacak?</summary>
+            <p>Uygulama henüz mağazalarda yayımlanmadı. Yayın tarihi netleştiğinde bu sayfadaki mağaza bağlantıları etkinleşecek.</p>
+          </details>
+          <details class="qa">
+            <summary>Hangi etkinlik türlerini keşfedebilirim?</summary>
+            <p>Konser, festival, tiyatro, sergi, spor, atölye, sinema ve daha pek çok etkinlik türünü keşfedebilirsin.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KAPANIŞ CTA
+    ============================================================ -->
+    <section class="section section--cta" id="download">
+      <div class="container">
+        <div class="cta">
+          <div class="cta__copy">
+            <h2 class="cta__title" data-reveal>İstanbul’da değil, kendi şehrinde de keşfedecek çok şey var.</h2>
+            <p class="cta__sub" data-reveal>İlgi alanlarına uygun etkinlikleri keşfet, yeni deneyimler için planını yap.</p>
+
+            <!-- Mağaza bağlantıları: script.js > SITE_CONFIG.stores içine gerçek URL yazınca etkinleşir -->
+            <div class="stores" data-reveal>
+              <a href="#download" class="store" data-store="appStore" aria-disabled="true" tabindex="-1">
+                <svg class="store__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.28-2.17 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.77M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <span class="store__text"><small data-store-state>Yakında</small><strong>App Store</strong></span>
+              </a>
+              <a href="#download" class="store" data-store="googlePlay" aria-disabled="true" tabindex="-1">
+                <svg class="store__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.3.17.64.24.99.2l13.12-13.12L13.6 7.15 3.18 23.76zm17.09-9.44l-2.78-1.6-3.08 3.08 3.08 3.08 2.8-1.62c.8-.46.8-1.68-.02-1.94zM3.01.56C2.65.73 2.4 1.1 2.4 1.56v20.9c0 .46.25.83.61 1l13.1-13.1L3.01.56zm10.59 10.4L4.59.37 3.01.56l10.59 10.4z"/></svg>
+                <span class="store__text"><small data-store-state>Yakında</small><strong>Google Play</strong></span>
+              </a>
+            </div>
+            <p class="cta__note" data-reveal>Uygulama henüz mağazalarda yayımlanmadı.</p>
+          </div>
+
+          <div class="cta__posters" aria-hidden="true">
+            <span class="flyer flyer--1"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-tiyatro" width="240" height="300"/></svg></span>
+            <span class="flyer flyer--2"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-jazz" width="240" height="300"/></svg></span>
+            <span class="flyer flyer--3"><svg class="art" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice"><use href="#p-festival" width="240" height="300"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#top" class="logo" aria-label="Neler Oluyor Hayatta ana sayfa">
+            <svg class="logo__mark" aria-hidden="true"><use href="#logo"/></svg>
+            <span class="logo__text" data-app-name>Neler Oluyor Hayatta</span>
+          </a>
+          <p class="footer__desc">Şehrindeki etkinlikleri ve ilgi alanlarına uygun aktiviteleri keşfet.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Kurumsal">
+          <h3 class="footer__h">Kurumsal</h3>
+          <a href="#" data-link="about">Hakkımızda</a>
+          <a href="#" data-link="contact">İletişim</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Yasal">
+          <h3 class="footer__h">Yasal</h3>
+          <a href="#" data-link="privacy">Gizlilik Politikası</a>
+          <a href="#" data-link="terms">Kullanım Koşulları</a>
+        </nav>
+
+        <div class="footer__col">
+          <h3 class="footer__h">Sosyal medya</h3>
+          <!-- Hesaplar belli olunca script.js > SITE_CONFIG.social içine URL yaz -->
+          <div class="social">
+            <a href="#" class="social__link" data-social="instagram" aria-label="Instagram (yakında)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="social__link" data-social="x" aria-label="X (yakında)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social__link" data-social="linkedin" aria-label="LinkedIn (yakında)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> <span data-app-name>Neler Oluyor Hayatta</span>. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
