@@ -335,10 +335,10 @@ const SITE_CONFIG = {
       }
 
       var config = SITE_CONFIG.supabase || {};
-      var supabaseUrl = (config.url || '').trim().replace(/\\/$/, '');
+      var supabaseUrl = (config.url || '').trim().replace(/\/$/, '');
       var anonKey = (config.anonKey || '').trim();
 
-      if (!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(supabaseUrl) ||
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) ||
           !anonKey || anonKey === 'SUPABASE_PUBLISHABLE_OR_ANON_KEY') {
         setStatus('Ön kayıt sistemi henüz yapılandırılmadı. Lütfen daha sonra tekrar dene.', 'error');
         return;
