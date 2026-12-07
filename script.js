@@ -16,8 +16,8 @@ const SITE_CONFIG = {
   // Supabase proje ayarları: Project Settings > API bölümünden alınır.
   // Yalnızca publishable/anon key kullan. service_role key'i asla tarayıcıya koyma.
   supabase: {
-    url: 'SUPABASE_PROJECT_URL',
-    anonKey: 'SUPABASE_PUBLISHABLE_OR_ANON_KEY'
+    url: '',
+    anonKey: ''
   },
 
   // Sosyal medya hesapları.
