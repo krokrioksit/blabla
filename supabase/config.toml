@@ -1,0 +1,2 @@
+[functions.subscribe-to-launch]
+verify_jwt = false
