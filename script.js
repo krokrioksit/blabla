@@ -13,7 +13,14 @@ const SITE_CONFIG = {
     googlePlay: ''
   },
 
-  // Sosyal medya hesapları. Boşsa ikonlar pasif yer tutucu olarak kalır.
+  // Supabase proje ayarları: Project Settings > API bölümünden alınır.
+  // Yalnızca publishable/anon key kullan. service_role key'i asla tarayıcıya koyma.
+  supabase: {
+    url: 'SUPABASE_PROJECT_URL',
+    anonKey: 'SUPABASE_PUBLISHABLE_OR_ANON_KEY'
+  },
+
+  // Sosyal medya hesapları.
   social: {
     instagram: '',
     x: '',
@@ -299,9 +306,90 @@ const SITE_CONFIG = {
   }
 
   /* ----------------------------------------------------------
+     Ön kayıt formu — Supabase Edge Function
+  ---------------------------------------------------------- */
+  function initEarlyAccessForm() {
+    var form = document.getElementById('earlyAccessForm');
+    if (!form) return;
+
+    var emailInput = document.getElementById('signupEmail');
+    var cityInput = document.getElementById('signupCity');
+    var consentInput = document.getElementById('marketingConsent');
+    var submitButton = document.getElementById('signupSubmit');
+    var status = document.getElementById('signupStatus');
+
+    function setStatus(message, state) {
+      status.textContent = message;
+      status.dataset.state = state || '';
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      setStatus('', '');
+
+      if (!form.reportValidity()) return;
+      if (!consentInput.checked) {
+        setStatus('Devam etmek için e-posta duyurusu iznini vermelisin.', 'error');
+        consentInput.focus();
+        return;
+      }
+
+      var config = SITE_CONFIG.supabase || {};
+      var supabaseUrl = (config.url || '').trim().replace(/\\/$/, '');
+      var anonKey = (config.anonKey || '').trim();
+
+      if (!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(supabaseUrl) ||
+          !anonKey || anonKey === 'SUPABASE_PUBLISHABLE_OR_ANON_KEY') {
+        setStatus('Ön kayıt sistemi henüz yapılandırılmadı. Lütfen daha sonra tekrar dene.', 'error');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      var originalText = submitButton.innerHTML;
+      submitButton.textContent = 'Kaydın gönderiliyor…';
+
+      try {
+        var response = await fetch(supabaseUrl + '/functions/v1/subscribe-to-launch', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': anonKey,
+            'Authorization': 'Bearer ' + anonKey
+          },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            city: cityInput.value,
+            marketing_consent: true
+          })
+        });
+
+        var result = {};
+        try { result = await response.json(); } catch (_) {}
+
+        if (response.ok && result.success !== false) {
+          form.reset();
+          setStatus('Ön kaydın başarıyla oluşturuldu. Yayına hazır olduğumuzda haber vereceğiz!', 'success');
+        } else if (response.status === 409) {
+          setStatus('Bu e-posta adresiyle daha önce ön kayıt oluşturulmuş.', 'success');
+        } else {
+          setStatus(result.message || 'Kayıt sırasında bir hata oluştu. Lütfen tekrar dene.', 'error');
+        }
+      } catch (error) {
+        setStatus('Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.', 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        submitButton.innerHTML = originalText;
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------
      Başlat
   ---------------------------------------------------------- */
   applyConfig();
+  initEarlyAccessForm();
   initNavbar();
   initReveal();
   initStack();
