@@ -141,6 +141,11 @@
         <a href="#how-it-works" class="nav__link">Neler Oluyor</a>
         <a href="#features" class="nav__link">Özellikler</a>
         <a href="#faq" class="nav__link">Sıkça Sorulan Sorular</a>
+        <a href="#early-access" class="btn btn--small btn--primary nav__cta">Ön kayıt</a>
+        <a href="#" class="nav__instagram" data-social="instagram" aria-label="Instagram'da bizi takip et">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          <span>Instagram</span>
+        </a>
         <a href="#download" class="btn btn--small btn--primary nav__cta">İndir</a>
       </nav>
 
@@ -553,6 +558,139 @@
       </div>
     </section>
 
+
+    <!-- ============================================================
+         ÖN KAYIT FORMU
+    ============================================================ -->
+    <section class="section early-access" id="early-access">
+      <div class="container early-access__grid">
+        <div class="early-access__intro">
+          <p class="pill"><span class="pill__dot" aria-hidden="true"></span>İlk haberdar olanlardan ol</p>
+          <h2 class="h2">Şehrindeki keşifler başladığında haberin olsun.</h2>
+          <p class="section-sub">E-posta adresini ve şehrini bırak. Neler Oluyor Hayatta yayına hazır olduğunda sana haber verelim.</p>
+          <p class="early-access__privacy-note">Bilgilerin yalnızca ön kayıt ve bununla ilgili e-posta duyuruları için kullanılacaktır. Formda başka kişisel bilgi istemiyoruz.</p>
+        </div>
+
+        <form class="signup-form" id="earlyAccessForm" novalidate>
+          <div class="signup-form__field">
+            <label for="signupEmail">E-posta adresin</label>
+            <input id="signupEmail" name="email" type="email" placeholder="ornek@eposta.com" autocomplete="email" maxlength="254" required />
+          </div>
+          <div class="signup-form__field">
+            <label for="signupCity">Şehrin</label>
+            <select id="signupCity" name="city" required>
+              <option value="">Şehrini seç</option>
+              <option value="Adana">Adana</option>
+              <option value="Adıyaman">Adıyaman</option>
+              <option value="Afyonkarahisar">Afyonkarahisar</option>
+              <option value="Ağrı">Ağrı</option>
+              <option value="Aksaray">Aksaray</option>
+              <option value="Amasya">Amasya</option>
+              <option value="Ankara">Ankara</option>
+              <option value="Antalya">Antalya</option>
+              <option value="Ardahan">Ardahan</option>
+              <option value="Artvin">Artvin</option>
+              <option value="Aydın">Aydın</option>
+              <option value="Balıkesir">Balıkesir</option>
+              <option value="Bartın">Bartın</option>
+              <option value="Batman">Batman</option>
+              <option value="Bayburt">Bayburt</option>
+              <option value="Bilecik">Bilecik</option>
+              <option value="Bingöl">Bingöl</option>
+              <option value="Bitlis">Bitlis</option>
+              <option value="Bolu">Bolu</option>
+              <option value="Burdur">Burdur</option>
+              <option value="Bursa">Bursa</option>
+              <option value="Çanakkale">Çanakkale</option>
+              <option value="Çankırı">Çankırı</option>
+              <option value="Çorum">Çorum</option>
+              <option value="Denizli">Denizli</option>
+              <option value="Diyarbakır">Diyarbakır</option>
+              <option value="Düzce">Düzce</option>
+              <option value="Edirne">Edirne</option>
+              <option value="Elazığ">Elazığ</option>
+              <option value="Erzincan">Erzincan</option>
+              <option value="Erzurum">Erzurum</option>
+              <option value="Eskişehir">Eskişehir</option>
+              <option value="Gaziantep">Gaziantep</option>
+              <option value="Giresun">Giresun</option>
+              <option value="Gümüşhane">Gümüşhane</option>
+              <option value="Hakkâri">Hakkâri</option>
+              <option value="Hatay">Hatay</option>
+              <option value="Iğdır">Iğdır</option>
+              <option value="Isparta">Isparta</option>
+              <option value="İstanbul">İstanbul</option>
+              <option value="İzmir">İzmir</option>
+              <option value="Kahramanmaraş">Kahramanmaraş</option>
+              <option value="Karabük">Karabük</option>
+              <option value="Karaman">Karaman</option>
+              <option value="Kars">Kars</option>
+              <option value="Kastamonu">Kastamonu</option>
+              <option value="Kayseri">Kayseri</option>
+              <option value="Kırıkkale">Kırıkkale</option>
+              <option value="Kırklareli">Kırklareli</option>
+              <option value="Kırşehir">Kırşehir</option>
+              <option value="Kilis">Kilis</option>
+              <option value="Kocaeli">Kocaeli</option>
+              <option value="Konya">Konya</option>
+              <option value="Kütahya">Kütahya</option>
+              <option value="Malatya">Malatya</option>
+              <option value="Manisa">Manisa</option>
+              <option value="Mardin">Mardin</option>
+              <option value="Mersin">Mersin</option>
+              <option value="Muğla">Muğla</option>
+              <option value="Muş">Muş</option>
+              <option value="Nevşehir">Nevşehir</option>
+              <option value="Niğde">Niğde</option>
+              <option value="Ordu">Ordu</option>
+              <option value="Osmaniye">Osmaniye</option>
+              <option value="Rize">Rize</option>
+              <option value="Sakarya">Sakarya</option>
+              <option value="Samsun">Samsun</option>
+              <option value="Siirt">Siirt</option>
+              <option value="Sinop">Sinop</option>
+              <option value="Sivas">Sivas</option>
+              <option value="Şanlıurfa">Şanlıurfa</option>
+              <option value="Şırnak">Şırnak</option>
+              <option value="Tekirdağ">Tekirdağ</option>
+              <option value="Tokat">Tokat</option>
+              <option value="Trabzon">Trabzon</option>
+              <option value="Tunceli">Tunceli</option>
+              <option value="Uşak">Uşak</option>
+              <option value="Van">Van</option>
+              <option value="Yalova">Yalova</option>
+              <option value="Yozgat">Yozgat</option>
+              <option value="Zonguldak">Zonguldak</option>
+            </select>
+          </div>
+
+          <details class="signup-privacy">
+            <summary>KVKK Aydınlatma Metni</summary>
+            <div class="signup-privacy__content">
+              <p><strong>Veri sorumlusu:</strong> Neler Oluyor Hayatta projesinin yürütücüsü. Veri sorumlusunun kimlik/unvan ve iletişim bilgileri, hizmet ticari olarak faaliyete geçtiğinde bu alanda açıkça yayımlanacaktır.</p>
+              <p><strong>İşlenen veriler:</strong> E-posta adresin, seçtiğin şehir, kayıt zamanı ve e-posta duyurusu için verdiğin açık rızaya ilişkin kayıt.</p>
+              <p><strong>İşleme amacı:</strong> Ön kayıt talebini oluşturmak, ürünün yayına alınması ve ön kayıt süreci hakkında e-posta ile bilgilendirme yapmak ve izin kaydını ispatlamak.</p>
+              <p><strong>Hukuki sebep ve aktarım:</strong> E-posta duyuruları, aşağıdaki açık rıza tercihine dayanır. Kayıt verileri, barındırma ve veri tabanı hizmetinin sağlanması amacıyla Supabase altyapısında işlenebilir. Yurt dışına aktarım söz konusuysa, aktarım başlamadan önce KVKK'nın 9. maddesine uygun mekanizma ve bilgilendirme tamamlanacaktır.</p>
+              <p><strong>Saklama:</strong> Veriler, ön kayıt ve duyuru amacı için gerekli süre boyunca tutulur; amaç sona erdiğinde veya silme talebi geçerli olduğunda mevzuata uygun şekilde silinir, yok edilir ya da anonimleştirilir.</p>
+              <p><strong>Hakların:</strong> KVKK'nın 11. maddesi kapsamındaki hakların için veri sorumlusuna başvurabilirsin. Başvuru kanalı ve veri sorumlusunun açık kimlik/iletişim bilgileri, kayıt toplamaya başlanmadan önce bu metinde tamamlanmalıdır.</p>
+              <p><em>Not: Bu metin yayına hazırlık taslağıdır. Veri sorumlusunun yasal kimliği, iletişim kanalı, gerçek veri barındırma/aktarım koşulları ve saklama süresi kesinleştirilmeden nihai aydınlatma metni olarak yayımlanmamalıdır.</em></p>
+            </div>
+          </details>
+
+          <label class="signup-consent">
+            <input type="checkbox" id="marketingConsent" name="marketing_consent" required />
+            <span>Neler Oluyor Hayatta'nın ön kayıt ve yayın duyurularını e-posta ile göndermesine açık rıza veriyorum. Bu izni dilediğim zaman geri alabileceğimi biliyorum.</span>
+          </label>
+
+          <button class="btn btn--primary signup-form__submit" id="signupSubmit" type="submit">
+            Ön kayıt oluştur
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="signup-form__status" id="signupStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- ============================================================
          KAPANIŞ CTA
     ============================================================ -->
@@ -615,7 +753,7 @@
 
         <div class="footer__col">
           <h3 class="footer__h">Sosyal medya</h3>
-          <!-- Hesaplar belli olunca script.js > SITE_CONFIG.social içine URL yaz -->
+          <!-- Instagram bağlantısı navbar'da da görünür; URL script.js içindeki SITE_CONFIG.social.instagram alanından yönetilir. -->
           <div class="social">
             <a href="#" class="social__link" data-social="instagram" aria-label="Instagram (yakında)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
